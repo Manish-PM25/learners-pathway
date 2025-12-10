@@ -337,6 +337,297 @@ export type Database = {
           },
         ]
       }
+      partner_courses: {
+        Row: {
+          created_at: string
+          course_id: string
+          error_message: string | null
+          external_course_id: string
+          external_course_name: string | null
+          external_course_url: string | null
+          id: string
+          is_active: boolean | null
+          last_synced_at: string | null
+          partner_id: string
+          sync_status: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          course_id: string
+          error_message?: string | null
+          external_course_id: string
+          external_course_name?: string | null
+          external_course_url?: string | null
+          id?: string
+          is_active?: boolean | null
+          last_synced_at?: string | null
+          partner_id: string
+          sync_status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          course_id?: string
+          error_message?: string | null
+          external_course_id?: string
+          external_course_name?: string | null
+          external_course_url?: string | null
+          id?: string
+          is_active?: boolean | null
+          last_synced_at?: string | null
+          partner_id?: string
+          sync_status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_courses_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_courses_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_credentials: {
+        Row: {
+          api_endpoint: string | null
+          api_key_encrypted: string | null
+          created_at: string
+          id: string
+          oauth_client_id: string | null
+          oauth_client_secret_encrypted: string | null
+          oauth_tenant_id: string | null
+          partner_id: string
+          saml_certificate_encrypted: string | null
+          saml_entity_id: string | null
+          saml_sso_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          api_endpoint?: string | null
+          api_key_encrypted?: string | null
+          created_at?: string
+          id?: string
+          oauth_client_id?: string | null
+          oauth_client_secret_encrypted?: string | null
+          oauth_tenant_id?: string | null
+          partner_id: string
+          saml_certificate_encrypted?: string | null
+          saml_entity_id?: string | null
+          saml_sso_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          api_endpoint?: string | null
+          api_key_encrypted?: string | null
+          created_at?: string
+          id?: string
+          oauth_client_id?: string | null
+          oauth_client_secret_encrypted?: string | null
+          oauth_tenant_id?: string | null
+          partner_id?: string
+          saml_certificate_encrypted?: string | null
+          saml_entity_id?: string | null
+          saml_sso_url?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_credentials_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_integrations: {
+        Row: {
+          config: Json
+          created_at: string
+          id: string
+          integration_type: string
+          is_active: boolean | null
+          last_synced_at: string | null
+          mapping_config: Json | null
+          next_sync_at: string | null
+          partner_id: string
+          status: string | null
+          updated_at: string
+          error_message: string | null
+        }
+        Insert: {
+          config: Json
+          created_at?: string
+          id?: string
+          integration_type: string
+          is_active?: boolean | null
+          last_synced_at?: string | null
+          mapping_config?: Json | null
+          next_sync_at?: string | null
+          partner_id: string
+          status?: string | null
+          updated_at?: string
+          error_message?: string | null
+        }
+        Update: {
+          config?: Json
+          created_at?: string
+          id?: string
+          integration_type?: string
+          is_active?: boolean | null
+          last_synced_at?: string | null
+          mapping_config?: Json | null
+          next_sync_at?: string | null
+          partner_id?: string
+          status?: string | null
+          updated_at?: string
+          error_message?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_integrations_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_user_sessions: {
+        Row: {
+          created_at: string
+          external_email: string | null
+          external_user_id: string
+          external_user_name: string | null
+          id: string
+          last_activity_at: string | null
+          metadata: Json | null
+          partner_id: string
+          refresh_token_encrypted: string | null
+          session_token_encrypted: string | null
+          token_expires_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          external_email?: string | null
+          external_user_id: string
+          external_user_name?: string | null
+          id?: string
+          last_activity_at?: string | null
+          metadata?: Json | null
+          partner_id: string
+          refresh_token_encrypted?: string | null
+          session_token_encrypted?: string | null
+          token_expires_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          external_email?: string | null
+          external_user_id?: string
+          external_user_name?: string | null
+          id?: string
+          last_activity_at?: string | null
+          metadata?: Json | null
+          partner_id?: string
+          refresh_token_encrypted?: string | null
+          session_token_encrypted?: string | null
+          token_expires_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_user_sessions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_user_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partners: {
+        Row: {
+          approval_date: string | null
+          approved_by: string | null
+          auth_method: string
+          contact_email: string | null
+          contact_name: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_approved: boolean | null
+          metadata: Json | null
+          name: string
+          status: string
+          updated_at: string
+          webhook_secret_encrypted: string | null
+          webhook_url: string | null
+        }
+        Insert: {
+          approval_date?: string | null
+          approved_by?: string | null
+          auth_method?: string
+          contact_email?: string | null
+          contact_name?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_approved?: boolean | null
+          metadata?: Json | null
+          name: string
+          status?: string
+          updated_at?: string
+          webhook_secret_encrypted?: string | null
+          webhook_url?: string | null
+        }
+        Update: {
+          approval_date?: string | null
+          approved_by?: string | null
+          auth_method?: string
+          contact_email?: string | null
+          contact_name?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_approved?: boolean | null
+          metadata?: Json | null
+          name?: string
+          status?: string
+          updated_at?: string
+          webhook_secret_encrypted?: string | null
+          webhook_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partners_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pathways: {
         Row: {
           created_at: string
@@ -625,7 +916,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["creator", "consumer"],
+      app_role: ["admin", "creator", "consumer"],
     },
   },
 } as const
