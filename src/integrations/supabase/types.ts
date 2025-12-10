@@ -454,6 +454,96 @@ export type Database = {
           },
         ]
       }
+      partners: {
+        Row: {
+          api_endpoint: string | null
+          api_key: string | null
+          auth_type: string
+          contact_email: string
+          contact_name: string
+          contact_phone: string | null
+          created_at: string
+          id: string
+          last_sync_at: string | null
+          logo_url: string | null
+          notes: string | null
+          oauth_authorization_url: string | null
+          oauth_client_id: string | null
+          oauth_client_secret: string | null
+          oauth_scopes: string | null
+          oauth_token_url: string | null
+          organization_name: string
+          rejection_reason: string | null
+          saml_certificate: string | null
+          saml_entity_id: string | null
+          saml_sso_url: string | null
+          status: string
+          sync_error: string | null
+          sync_status: string | null
+          updated_at: string
+          webhook_secret: string | null
+          webhook_url: string | null
+        }
+        Insert: {
+          api_endpoint?: string | null
+          api_key?: string | null
+          auth_type: string
+          contact_email: string
+          contact_name: string
+          contact_phone?: string | null
+          created_at?: string
+          id?: string
+          last_sync_at?: string | null
+          logo_url?: string | null
+          notes?: string | null
+          oauth_authorization_url?: string | null
+          oauth_client_id?: string | null
+          oauth_client_secret?: string | null
+          oauth_scopes?: string | null
+          oauth_token_url?: string | null
+          organization_name: string
+          rejection_reason?: string | null
+          saml_certificate?: string | null
+          saml_entity_id?: string | null
+          saml_sso_url?: string | null
+          status?: string
+          sync_error?: string | null
+          sync_status?: string | null
+          updated_at?: string
+          webhook_secret?: string | null
+          webhook_url?: string | null
+        }
+        Update: {
+          api_endpoint?: string | null
+          api_key?: string | null
+          auth_type?: string
+          contact_email?: string
+          contact_name?: string
+          contact_phone?: string | null
+          created_at?: string
+          id?: string
+          last_sync_at?: string | null
+          logo_url?: string | null
+          notes?: string | null
+          oauth_authorization_url?: string | null
+          oauth_client_id?: string | null
+          oauth_client_secret?: string | null
+          oauth_scopes?: string | null
+          oauth_token_url?: string | null
+          organization_name?: string
+          rejection_reason?: string | null
+          saml_certificate?: string | null
+          saml_entity_id?: string | null
+          saml_sso_url?: string | null
+          status?: string
+          sync_error?: string | null
+          sync_status?: string | null
+          updated_at?: string
+          webhook_secret?: string | null
+          webhook_url?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -497,7 +587,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "creator" | "consumer"
+      app_role: "creator" | "consumer" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
