@@ -225,6 +225,93 @@ export type Database = {
           },
         ]
       }
+      partner_courses: {
+        Row: {
+          company_name: string
+          created_at: string
+          description: string | null
+          external_url: string
+          id: string
+          partner_id: string
+          provider_logo: string | null
+          synced_at: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          company_name: string
+          created_at?: string
+          description?: string | null
+          external_url: string
+          id?: string
+          partner_id: string
+          provider_logo?: string | null
+          synced_at?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          company_name?: string
+          created_at?: string
+          description?: string | null
+          external_url?: string
+          id?: string
+          partner_id?: string
+          provider_logo?: string | null
+          synced_at?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      partner_user_sessions: {
+        Row: {
+          created_at: string
+          id: string
+          last_accessed_at: string
+          partner_course_id: string
+          progress_percentage: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_accessed_at?: string
+          partner_course_id: string
+          progress_percentage?: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_accessed_at?: string
+          partner_course_id?: string
+          progress_percentage?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_user_sessions_partner_course_id_fkey"
+            columns: ["partner_course_id"]
+            isOneToOne: false
+            referencedRelation: "partner_courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_user_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       enrollments: {
         Row: {
           completed_at: string | null

@@ -12,6 +12,7 @@ import NotFound from "./pages/NotFound";
 import CreatePathway from "./pages/creator/CreatePathway";
 import BrowsePathways from "./pages/consumer/BrowsePathways";
 import PathwayDetail from "./pages/consumer/PathwayDetail";
+import SSOCallback from "./pages/consumer/SSOCallback";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/browse" element={<BrowsePathways />} />
             <Route path="/pathway/:id" element={<PathwayDetail />} />
+            <Route path="/sso/callback" element={<SSOCallback />} />
             <Route path="/creator/pathway/new" element={<CreatePathway />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
