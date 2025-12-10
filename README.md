@@ -59,6 +59,7 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
+- Supabase (Auth, Database, Storage, Edge Functions)
 
 ## How can I deploy this project?
 
@@ -71,3 +72,34 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Supabase Edge Functions
+
+This project includes Supabase Edge Functions for serverless API endpoints.
+
+### Partner Management API
+
+The `partner-management` Edge Function provides a comprehensive API for managing partner integrations with the following features:
+
+- **Self-serve registration**: Partners can register themselves with their OAuth/SAML credentials
+- **Admin approval workflow**: Admins can approve, reject, or suspend partner applications
+- **Credential encryption**: All sensitive data (OAuth secrets, SAML keys, API keys) are encrypted using AES-GCM
+- **Integration management**: Support for LMS, SSO, API, and webhook integrations
+- **Logo upload**: Secure signed URL generation for partner logo uploads
+
+See [supabase/functions/partner-management/README.md](./supabase/functions/partner-management/README.md) for detailed API documentation.
+
+**Required Environment Variables:**
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `PARTNER_CREDENTIAL_KEY` - Generate with: `openssl rand -base64 32`
+
+**Deploy Edge Functions:**
+```bash
+# Deploy the partner management function
+supabase functions deploy partner-management
+
+# Set the encryption key secret
+supabase secrets set PARTNER_CREDENTIAL_KEY=<your-base64-key>
+```
