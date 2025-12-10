@@ -1,1 +1,13 @@
 project_id = "iqjamjelwrwvytytiqux"
+
+[functions.partner-sso]
+verify_jwt = false
+
+[functions.partner-sync]
+verify_jwt = false
+
+[functions.partner-webhook]
+verify_jwt = false
+
+[functions.partner-sync.cron]
+schedule = "0 * * * *"

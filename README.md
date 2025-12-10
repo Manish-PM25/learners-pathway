@@ -71,3 +71,39 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Partner SSO and Sync Integration
+
+This project includes Supabase Edge Functions for partner SSO authentication and course catalog synchronization.
+
+### Features
+
+- **OAuth 2.0 and SAML SSO**: Authenticate users with external partners
+- **Course Catalog Sync**: Automatically sync partner courses on an hourly schedule
+- **Webhook Integration**: Receive completion updates from partners
+
+### Setup
+
+1. Apply the database migration:
+   ```sh
+   # The migration will be automatically applied when deploying to Supabase
+   # File: supabase/migrations/20251210202610_partner_sso_sync.sql
+   ```
+
+2. Configure environment variables in Supabase Dashboard:
+   - `PARTNER_CREDENTIALS_KEY` - 32-character encryption key
+   - `PARTNER_SSO_JWT_SECRET` - JWT signing secret
+   - See `supabase/functions/.env.example` for details
+
+3. Deploy Edge Functions:
+   ```sh
+   # Functions are deployed automatically with the Supabase CLI
+   # Or manually via the Supabase Dashboard
+   ```
+
+### Documentation
+
+See `supabase/functions/README.md` for detailed documentation on:
+- API endpoints and usage
+- Security considerations
+- Partner integration patterns
