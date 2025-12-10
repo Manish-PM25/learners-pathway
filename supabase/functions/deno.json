@@ -1,0 +1,6 @@
+{
+  "importMap": "./import_map.json",
+  "tasks": {
+    "serve": "deno run --allow-all --watch=static/,_shared/ https://deno.land/std@0.177.0/http/server.ts"
+  }
+}
