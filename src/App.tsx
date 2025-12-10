@@ -12,6 +12,8 @@ import NotFound from "./pages/NotFound";
 import CreatePathway from "./pages/creator/CreatePathway";
 import BrowsePathways from "./pages/consumer/BrowsePathways";
 import PathwayDetail from "./pages/consumer/PathwayDetail";
+import PartnerOnboarding from "./pages/partners/PartnerOnboarding";
+import AdminPartners from "./pages/admin/AdminPartners";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +32,8 @@ const App = () => (
             <Route path="/browse" element={<BrowsePathways />} />
             <Route path="/pathway/:id" element={<PathwayDetail />} />
             <Route path="/creator/pathway/new" element={<CreatePathway />} />
+            <Route path="/partners/onboarding" element={<PartnerOnboarding />} />
+            <Route path="/admin/partners" element={<AdminPartners />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

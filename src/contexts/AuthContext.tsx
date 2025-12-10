@@ -1,15 +1,15 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { User, Session } from '@supabase/supabase-js';
+import { User, Session, AuthError } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
 
 interface AuthContextType {
   user: User | null;
   session: Session | null;
-  userRole: 'creator' | 'consumer' | null;
+  userRole: 'creator' | 'consumer' | 'admin' | null;
   loading: boolean;
-  signUp: (email: string, password: string, fullName: string, role: 'creator' | 'consumer') => Promise<{ error: any }>;
-  signIn: (email: string, password: string) => Promise<{ error: any }>;
+  signUp: (email: string, password: string, fullName: string, role: 'creator' | 'consumer') => Promise<{ error: AuthError | null }>;
+  signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>;
   signOut: () => Promise<void>;
 }
 
@@ -28,7 +28,7 @@ export const useAuth = () => useContext(AuthContext);
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [userRole, setUserRole] = useState<'creator' | 'consumer' | null>(null);
+  const [userRole, setUserRole] = useState<'creator' | 'consumer' | 'admin' | null>(null);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -40,7 +40,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       .single();
     
     if (data) {
-      setUserRole(data.role as 'creator' | 'consumer');
+      setUserRole(data.role as 'creator' | 'consumer' | 'admin');
     }
   };
 

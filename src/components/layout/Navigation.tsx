@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
-import { GraduationCap, LogOut, User, LayoutDashboard, BookOpen } from 'lucide-react';
+import { GraduationCap, LogOut, User, LayoutDashboard, BookOpen, Building2, UserPlus } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -36,12 +36,14 @@ const Navigation = () => {
         <div className="flex items-center gap-4">
           {user ? (
             <>
-              <Button variant="ghost" asChild>
-                <Link to="/browse" className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4" />
-                  Browse Pathways
-                </Link>
-              </Button>
+              {userRole !== 'admin' && (
+                <Button variant="ghost" asChild>
+                  <Link to="/browse" className="flex items-center gap-2">
+                    <BookOpen className="w-4 h-4" />
+                    Browse Pathways
+                  </Link>
+                </Button>
+              )}
               
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -63,10 +65,17 @@ const Navigation = () => {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => navigate('/dashboard')}>
-                    <LayoutDashboard className="mr-2 h-4 w-4" />
-                    Dashboard
-                  </DropdownMenuItem>
+                  {userRole === 'admin' ? (
+                    <DropdownMenuItem onClick={() => navigate('/admin/partners')}>
+                      <Building2 className="mr-2 h-4 w-4" />
+                      Partner Management
+                    </DropdownMenuItem>
+                  ) : (
+                    <DropdownMenuItem onClick={() => navigate('/dashboard')}>
+                      <LayoutDashboard className="mr-2 h-4 w-4" />
+                      Dashboard
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem onClick={() => navigate('/profile')}>
                     <User className="mr-2 h-4 w-4" />
                     Profile
@@ -80,9 +89,17 @@ const Navigation = () => {
               </DropdownMenu>
             </>
           ) : (
-            <Button asChild>
-              <Link to="/auth">Sign In</Link>
-            </Button>
+            <>
+              <Button variant="ghost" asChild>
+                <Link to="/partners/onboarding" className="flex items-center gap-2">
+                  <UserPlus className="w-4 h-4" />
+                  Become a Partner
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link to="/auth">Sign In</Link>
+              </Button>
+            </>
           )}
         </div>
       </div>

@@ -12,7 +12,10 @@ const Home = () => {
     if (!loading && !user) {
       navigate('/');
     }
-  }, [user, loading, navigate]);
+    if (!loading && user && userRole === 'admin') {
+      navigate('/admin/partners');
+    }
+  }, [user, userRole, loading, navigate]);
 
   if (loading) {
     return (
@@ -25,7 +28,7 @@ const Home = () => {
     );
   }
 
-  if (!user) {
+  if (!user || userRole === 'admin') {
     return null;
   }
 
